@@ -86,3 +86,5 @@ Close the game and the launcher, then unzip the new version over the old folder 
 Use **Report a bug** in the launcher, or press **Shift+F12** in the game (also in the F1 menu), which takes a screenshot of that moment. Describe what happened, then press **Preview** to see the report's text and the list of files in it, and **Save**. Your user name, computer name, e-mail addresses and the paths of your user, game and launcher folders are removed from every file. Your PC specs are only included if you tick the box. The report is saved as a `.zip` file in the `Bug reports` folder next to the game; nothing is sent automatically.
 
 To post it, press **Open the issue page**: it opens a new issue on GitHub in your browser (you need a free GitHub account). The report's text is already on the clipboard, so paste it there with Ctrl+V, drag the `.zip` onto it and submit it. What you post there is public.
+
+Everyone who helps is thanked on the launcher's **Credits** page, beside About, in the next version. You are named as you post on GitHub; if you want another name, or none, say so in your report.

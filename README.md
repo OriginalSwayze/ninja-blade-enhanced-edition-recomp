@@ -118,6 +118,8 @@ Good and bad, it all helps: **[open an issue](../../issues)**.
 
 For a bug, the easiest way is **Report a bug** in the launcher, or **Shift+F12** in the game. It makes a `.zip` with the log, your settings and, if you like, a screenshot and your PC's specs. Your user name, computer name, e-mail addresses and the paths of your user, game and launcher folders are taken out of every file. You see the report's text and the list of files before it is saved, and you can open the `.zip` to check the rest. Nothing is sent by itself: you attach the file to your issue, which is public.
 
+Everyone who helps is thanked in the launcher's **Credits** page and [below](#thank-you), by their GitHub name. If you want another name, or none, say so in your report.
+
 Please say which **mission**, what you were **doing**, your **graphics card** and your **frame rate setting**.
 
 ## Good to know
@@ -125,6 +127,10 @@ Please say which **mission**, what you were **doing**, your **graphics card** an
 - Saves from an Xbox 360 or an emulator have not been tested with it.
 - The programs go online only to check for a new version here, and only if you press that button or turn on the automatic check.
 - Please don't ask for or share disc images or game files here.
+
+## Thank you
+
+Nobody yet: this was only just released. Your name could be the first one here.
 
 ## Credits
 
