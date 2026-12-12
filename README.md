@@ -1,11 +1,42 @@
 # Ninja Blade Enhanced Edition Recomp
 
+[![The launcher: the Play page](pictures/play.png)](pictures/play.png)
+
+<p align="center"><b><a href="../../releases/latest">⬇ Download the latest release</a></b> &nbsp;·&nbsp; 🚧 Work in progress, <a href="#what-needs-testing">testers welcome</a> &nbsp;·&nbsp; <a href="../../issues">Give feedback</a></p>
+
+<table>
+  <tr>
+    <td width="50%"><a href="pictures/graphics.png"><img src="pictures/graphics_small.webp" alt="The launcher: Graphics"></a><br><b>Graphics</b>: presets, DLSS, FSR, textures</td>
+    <td width="50%"><a href="pictures/ray-tracing.png"><img src="pictures/ray-tracing_small.webp" alt="The launcher: Ray tracing"></a><br><b>Ray tracing</b>: shadows, occlusion, light, reflections</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="pictures/path-tracing.png"><img src="pictures/path-tracing_small.webp" alt="The launcher: Path tracing"></a><br><b>Path tracing</b>: and the picture: sharpening, gamma, menus</td>
+    <td width="50%"><a href="pictures/effects.png"><img src="pictures/effects_small.webp" alt="The launcher: The game's own effects"></a><br><b>The game's own effects</b>: each from off to its original strength</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="pictures/display.png"><img src="pictures/display_small.webp" alt="The launcher: Display"></a><br><b>Display</b>: frame rate, frame generation, HDR</td>
+    <td width="50%"><a href="pictures/audio.png"><img src="pictures/audio_small.webp" alt="The launcher: Audio"></a><br><b>Audio</b>: every kind of sound on its own</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="pictures/controller.png"><img src="pictures/controller_small.webp" alt="The launcher: Controller"></a><br><b>Controller</b>: remap every button, Xbox or PlayStation prompts</td>
+    <td width="50%"><a href="pictures/keyboard.png"><img src="pictures/keyboard_small.webp" alt="The launcher: Keyboard and mouse"></a><br><b>Keyboard and mouse</b>: every key can be changed</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="pictures/gameplay.png"><img src="pictures/gameplay_small.webp" alt="The launcher: Gameplay"></a><br><b>Gameplay</b>: HUD, QTE time, assistance, language</td>
+    <td width="50%"><a href="pictures/advanced.png"><img src="pictures/advanced_small.webp" alt="The launcher: Advanced"></a><br><b>Advanced</b>: benchmark, profiles, texture packs, save backups</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="pictures/install.png"><img src="pictures/install_small.webp" alt="The launcher: Install"></a><br><b>Install</b>: or play straight from your disc image</td>
+    <td width="50%"><a href="pictures/credits.png"><img src="pictures/credits_small.webp" alt="The launcher: Credits"></a><br><b>Credits</b>: a thank-you to everyone who reports and tests</td>
+  </tr>
+</table>
+
+<p align="center"><sub>The launcher, in 4K: click a picture to open it full size. The artwork in it is read from your own copy of the game (shown here with a sharper texture pack, which is not included).</sub></p>
+
 **Ninja Blade** (FromSoftware, Xbox 360, 2009) running natively on Windows, with modern graphics, high frame rates, keyboard and mouse, and a launcher for it all. It is a static recompilation: the game's own code translated to run on a PC, on a runtime and a Direct3D 12 renderer written for it. There is no emulator underneath.
 
 > ### 🚧 Work in progress: testers and feedback very welcome
 > This has been developed and tested on **one PC with an NVIDIA GeForce RTX 4090**, and the whole game has **not been played through yet**. Expect bugs. If you try it, please [tell me how it went](../../issues), even if everything worked. See [What needs testing](#what-needs-testing) and [Known problems](#known-problems).
-
-**[⬇ Download the latest release](../../releases/latest)**
 
 You need your own copy of the game. **No game art, sound, video or levels are included**: they are read from your own disc image.
 
