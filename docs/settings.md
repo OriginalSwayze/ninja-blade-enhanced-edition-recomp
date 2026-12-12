@@ -766,10 +766,10 @@ How much of the colour difference the filter moves. Lower it if the colours look
 
 #### Menu Style <a id="menu-style-display-menu_style"></a>
 
-The look of the game's own menus: the title screen, the pause menu, Options and PC Settings. Classic is the game's look as it was; Refined keeps its green with a cleaner focus bar, softer scan lines and a darker backdrop. Glass (blue), Crimson (red), Minimal (white) and Jade are new looks. A change shows the next time a menu opens.
+The look of the game's own menus: the title screen, the pause menu, Options and PC Settings. Classic is the game's look as it was; Refined keeps its green with a cleaner focus bar, softer scan lines and a darker backdrop. Glass (blue), Crimson (red), Minimal (white), Jade and Launcher (as this launcher) are new looks. A change shows the next time a menu opens.
 
 * **settings.ini:** `[display]` `menu_style`
-* **Values:** `classic`: Classic; `refined`: Refined; `glass`: Glass; `crimson`: Crimson; `minimal`: Minimal; `jade`: Jade
+* **Values:** `classic`: Classic; `refined`: Refined; `glass`: Glass; `crimson`: Crimson; `minimal`: Minimal; `jade`: Jade; `launcher`: Launcher
 * **Default:** `refined`
 * **Xbox 360:** Classic
 * **Cost:** None

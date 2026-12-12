@@ -6,7 +6,7 @@
 
 [![The F1 menu, over the game](pictures/f1-menu_small.webp)](pictures/f1-menu.png)
 
-<p align="center"><sub><b>The new F1 menu</b>: every setting while you play, with mouse, keyboard or controller. It comes with the next version: in 1.0.1, F1 opens the same settings in an older look.</sub></p>
+<p align="center"><sub><b>The F1 menu</b>: every setting while you play, with mouse, keyboard or controller.</sub></p>
 
 <table>
   <tr>
@@ -107,7 +107,7 @@ Every change to the picture can be turned off, and **F2** switches to the Xbox 3
 - **Photo mode** (F3): hold the game still, hide the HUD and fly the camera. F12 saves a screenshot
 - **Cut Content gallery:** unused artwork and textures, read from your own disc
 - **All 50 achievements,** kept with your saves
-- **Six menu styles** and faster menus
+- **Seven menu styles** and faster menus
 - **Settings inside the game:** F1, or a PC Settings page in the game's own Options
 - **All ten languages** on the disc
 
