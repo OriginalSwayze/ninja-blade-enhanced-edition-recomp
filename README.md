@@ -4,6 +4,10 @@
 
 <p align="center"><b><a href="../../releases/latest">⬇ Download the latest release</a></b> &nbsp;·&nbsp; 🚧 Work in progress, <a href="#what-needs-testing">testers welcome</a> &nbsp;·&nbsp; <a href="../../issues">Give feedback</a></p>
 
+[![The F1 menu, over the game](pictures/f1-menu_small.webp)](pictures/f1-menu.png)
+
+<p align="center"><sub><b>The new F1 menu</b>: every setting while you play, with mouse, keyboard or controller. It comes with the next version: in 1.0.1, F1 opens the same settings in an older look.</sub></p>
+
 <table>
   <tr>
     <td width="50%"><a href="pictures/graphics.png"><img src="pictures/graphics_small.webp" alt="The launcher: Graphics"></a><br><b>Graphics</b>: presets, DLSS, FSR, textures</td>
