@@ -165,7 +165,7 @@ Please say which **mission**, what you were **doing**, your **graphics card** an
 
 ## Thank you
 
-Nobody yet: this was only just released. Your name could be the first one here.
+- **itsamino**: The crash after dying and choosing Retry
 
 ## Credits
 
