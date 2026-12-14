@@ -10,13 +10,13 @@ mission's rooftop fight unless the note says otherwise; on other graphics cards 
 
 | Page | Settings |
 |---|---|
-| [Graphics](#graphics) | 41 |
-| [Display](#display) | 17 |
+| [Graphics](#graphics) | 42 |
+| [Display](#display) | 18 |
 | [Audio](#audio) | 11 |
-| [Controls](#controls) | 56 |
-| [Gameplay](#gameplay) | 16 |
+| [Controls](#controls) | 57 |
+| [Gameplay](#gameplay) | 17 |
 | [Advanced](#advanced) | 13 |
-| All | 154 |
+| All | 158 |
 
 ## Graphics
 
@@ -50,6 +50,7 @@ mission's rooftop fight unless the note says otherwise; on other graphics cards 
 | [Highlights](#highlights-graphics-tonemapping) | `graphics.tonemapping` | Low | Clipped |
 | [Movies](#movies-graphics-movies) | `graphics.movies` | None | Bilinear |
 | [Menus and Text](#menus-and-text-graphics-menus) | `graphics.menus` | Low | 1280x720 |
+| [Text Outline](#text-outline-graphics-text_outline) | `graphics.text_outline` | Low | Off |
 | [Gamma](#gamma-graphics-gamma) | `graphics.gamma` | None | 1.00 |
 | [Brightness](#brightness-graphics-brightness) | `graphics.brightness` | None | 0.00 |
 | [Contrast](#contrast-graphics-contrast) | `graphics.contrast` | None | 1.00 |
@@ -400,6 +401,17 @@ The menus, the HUD, the button prompts and the captions. 1280x720 lays them out 
 * **Cost:** Low. About the same as 1280x720 in tests: 14.1 ms against 13.6 ms a frame in the rooftop fight at 5120x2880.
 * **Restart:** No
 
+#### Text Outline <a id="text-outline-graphics-text_outline"></a>
+
+A dark line around the light letters of the captions, subtitles, HUD and menus. The game gives them only a thin shadow, so pale words can be lost over a bright floor or light clothes.
+
+* **settings.ini:** `[graphics]` `text_outline`
+* **Values:** `true`: On; `false`: Off
+* **Default:** `true`
+* **Xbox 360:** Off
+* **Cost:** Low
+* **Restart:** No
+
 #### Gamma <a id="gamma-graphics-gamma"></a>
 
 A curve over the final picture: above 1 the middle tones get lighter, below 1 darker, while black and white stay. Use it to see into dark scenes without washing out the rest.
@@ -567,6 +579,7 @@ The blue copies of Ken that his dash leaves behind. Original is the game's: six 
 | [Colour Filter](#colour-filter-display-colour_filter) | `display.colour_filter` | None | Off (not in the Xbox 360 version) |
 | [Colour Filter Strength](#colour-filter-strength-display-colour_filter_strength) | `display.colour_filter_strength` | None | Not applicable |
 | [Menu Style](#menu-style-display-menu_style) | `display.menu_style` | None | Classic |
+| [Text Font](#text-font-display-text_font) | `display.text_font` | None | Original |
 
 ### Window
 
@@ -775,6 +788,17 @@ The look of the game's own menus: the title screen, the pause menu, Options and 
 * **Cost:** None
 * **Restart:** No
 
+#### Text Font <a id="text-font-display-text_font"></a>
+
+The font of the game's menus, captions and subtitles. The box below shows how it looks. Japanese, Korean and Chinese keep the game's own letters, and where a font has no Polish or Russian ones, Brush stands in.
+
+* **settings.ini:** `[display]` `text_font`
+* **Values:** `original`: Original; `brush`: Brush; `modern`: Modern; `plain`: Plain; `poster`: Poster; `cyber`: Cyber; `elegant`: Elegant; `manga`: Manga; `arcade`: Arcade
+* **Default:** `brush`
+* **Xbox 360:** Original
+* **Cost:** None
+* **Restart:** Yes, the next start
+
 ## Audio
 
 | Setting | settings.ini | Cost | Xbox 360 |
@@ -932,6 +956,7 @@ The level of the centre channel, where the game puts its dialogue and some sound
 | [Toggle RT (Dash)](#toggle-rt-dash-controls-toggle_rt) | `controls.toggle_rt` | None | Off |
 | [Toggle LB (Ninja Vision)](#toggle-lb-ninja-vision-controls-toggle_lb) | `controls.toggle_lb` | None | Off |
 | [Toggle RB (Change Ninjutsu)](#toggle-rb-change-ninjutsu-controls-toggle_rb) | `controls.toggle_rb` | None | Off |
+| [Checkpoint Saves](#checkpoint-saves-controls-checkpoint_saves) | `controls.checkpoint_saves` | None | Off (not in the Xbox 360 version) |
 | [Photo Mode](#photo-mode-controls-photo_mode) | `controls.photo_mode` | None | Off (not in the Xbox 360 version) |
 | [Button Prompts](#button-prompts-controls-button_icons) | `controls.button_icons` | None | Xbox |
 | [A (Jump)](#a-jump-controls-button_a) | `controls.button_a` | None | A |
@@ -1092,6 +1117,19 @@ A press of RB holds it down for the game until the next press. Use it when one o
 * **Values:** `false`: Off; `true`: On
 * **Default:** `false`
 * **Xbox 360:** Off
+* **Cost:** None
+* **Restart:** No
+
+### Checkpoints
+
+#### Checkpoint Saves <a id="checkpoint-saves-controls-checkpoint_saves"></a>
+
+Keeps every checkpoint you reach. If you stop in the middle of a mission, the game asks whether you want to go on from there when you start that mission again. F5, or Save my place in the F1 menu, keeps your last checkpoint as a second choice of your own. Your normal save is not changed, and a finished mission's checkpoints are removed.
+
+* **settings.ini:** `[controls]` `checkpoint_saves`
+* **Values:** `true`: On; `false`: Off
+* **Default:** `true`
+* **Xbox 360:** Off (not in the Xbox 360 version)
 * **Cost:** None
 * **Restart:** No
 
@@ -1646,6 +1684,7 @@ Up to two keys or mouse buttons that push the right stick right. None by default
 | [Camera Distance](#camera-distance-display-camera_distance) | `display.camera_distance` | None | 100% |
 | [Camera Shake](#camera-shake-effects-camera_shake) | `effects.camera_shake` | None | 100% |
 | [HUD Opacity](#hud-opacity-hud-opacity) | `hud.opacity` | None | 100% |
+| [Redrawn Icons](#redrawn-icons-hud-redrawn_icons) | `hud.redrawn_icons` | None | Off |
 | [HUD Size](#hud-size-hud-scale) | `hud.scale` | None | 100% |
 | [HUD Placement](#hud-placement-hud-placement) | `hud.placement` | None | Not applicable (16:9 only) |
 | [Health and Chakra Gauges](#health-and-chakra-gauges-hud-gauges) | `hud.gauges` | None | Shown |
@@ -1704,6 +1743,17 @@ How see-through the gauges, counters, weapons, messages and key guide are; at 0 
 * **Values:** 0% to 100% (the menus step by 1)
 * **Default:** `100`
 * **Xbox 360:** 100%
+* **Cost:** None
+* **Restart:** No
+
+#### Redrawn Icons <a id="redrawn-icons-hud-redrawn_icons"></a>
+
+The HUD's weapons, sprays, ammunition, elements, numerals and button prompts drawn anew, large and sharp, in the same shapes and colours. Off shows the game's own small pictures, or a texture pack's.
+
+* **settings.ini:** `[hud]` `redrawn_icons`
+* **Values:** `true`: On; `false`: Off
+* **Default:** `true`
+* **Xbox 360:** Off
 * **Cost:** None
 * **Restart:** No
 

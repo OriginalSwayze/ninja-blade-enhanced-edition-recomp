@@ -97,6 +97,7 @@ Every change to the picture can be turned off, and **F2** switches to the Xbox 3
 - **Toggle instead of hold** for Block, Dash, Ninja Vision and Change Ninjutsu
 - **Field of view, camera distance and camera shake**
 - **HUD:** size, opacity, placement, and six groups you can hide
+- **Redrawn icons:** every weapon, spray, bullet, element, number and button prompt on the HUD, sharp at 4K. One switch brings the originals back
 - **Colour filters** for protanopia, deuteranopia and tritanopia
 
 ### Sound
@@ -104,10 +105,13 @@ Every change to the picture can be turned off, and **F2** switches to the Xbox 3
 - Stereo, headphones, 5.1 and 7.1, with a night mode for playing quietly
 
 ### Extras
+- **Checkpoint saves:** stop in the middle of a mission and go on from your last checkpoint next time. F5 keeps a checkpoint as a place of your own
+- **Play from Steam:** take the place of your Ninja Blade on Steam, or be added as a non-Steam game, with its own library pictures
 - **Photo mode** (F3): hold the game still, hide the HUD and fly the camera. F12 saves a screenshot
 - **Cut Content gallery:** unused artwork and textures, read from your own disc
 - **All 50 achievements,** kept with your saves
 - **Seven menu styles** and faster menus
+- **Nine text fonts** for menus, captions and subtitles, with a preview, and an outline that keeps captions readable over bright floors
 - **Settings inside the game:** F1, or a PC Settings page in the game's own Options
 - **All ten languages** on the disc
 
@@ -165,8 +169,10 @@ Please say which **mission**, what you were **doing**, your **graphics card** an
 
 ## Thank you
 
-- **itsamino**: The crash after dying and choosing Retry
+- **itsamino**: The crash after Retry, the shaking camera, frame pacing and button prompts
 - **Androu1**: No sound on some PCs
+- **darkerraven**: The idea for checkpoint saves
+- **real-guilty**: Upgrades that did not speed up
 
 ## Credits
 

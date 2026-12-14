@@ -60,6 +60,17 @@ Every setting is on the launcher's Graphics, Display, Audio, Controls, Gameplay 
 
 While you play, press **F1** (or Back + Start on a controller) for the in-game settings menu.
 
+## Playing from Steam
+
+On the launcher's **Advanced** page, under **Steam** (or **Play from Steam** on the Play page):
+
+- **You own Ninja Blade on Steam and it is installed there:** press **Add** next to "In place of Steam's Ninja Blade". Play in Steam then opens this launcher. Only a small starter goes into Steam's folder; the original program is kept next to it, and **Remove** puts it back. You still need your Xbox 360 disc image: the Steam version's files are different and can't be used.
+- **You don't own it there:** close Steam (choose Exit in its Steam menu), then press **Add** next to "As a non-Steam game". Start Steam again and the game is in your library.
+
+Tick "With new pictures in the library" to give the game its own background, cover and logo in Steam. They are drawn on your PC from your own game files. If you had chosen pictures of your own, Remove brings them back.
+
+If you move this folder, or if Steam repairs or reinstalls Ninja Blade, open the launcher and press Add (or Update) again. The game's achievements are kept in this launcher's Achievements page; the Steam version has none.
+
 ## Your saves
 
 Saves are kept in the `storage` folder next to the launcher. Before each start, the launcher backs them up automatically (the last 10, on the Advanced page), and you can restore any backup there while the game is closed.
