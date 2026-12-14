@@ -166,6 +166,7 @@ Please say which **mission**, what you were **doing**, your **graphics card** an
 ## Thank you
 
 - **itsamino**: The crash after dying and choosing Retry
+- **Androu1**: No sound on some PCs
 
 ## Credits
 
