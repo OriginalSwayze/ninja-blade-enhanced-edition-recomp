@@ -10,13 +10,13 @@ mission's rooftop fight unless the note says otherwise; on other graphics cards 
 
 | Page | Settings |
 |---|---|
-| [Graphics](#graphics) | 42 |
-| [Display](#display) | 18 |
+| [Graphics](#graphics) | 53 |
+| [Display](#display) | 19 |
 | [Audio](#audio) | 11 |
-| [Controls](#controls) | 57 |
-| [Gameplay](#gameplay) | 17 |
+| [Controls](#controls) | 60 |
+| [Gameplay](#gameplay) | 25 |
 | [Advanced](#advanced) | 13 |
-| All | 158 |
+| All | 181 |
 
 ## Graphics
 
@@ -35,8 +35,13 @@ mission's rooftop fight unless the note says otherwise; on other graphics cards 
 | [Contact Shadows](#contact-shadows-graphics-contact_shadows) | `graphics.contact_shadows` | Low | Off (not in the Xbox 360 version) |
 | [Indirect Light](#indirect-light-graphics-indirect_light) | `graphics.indirect_light` | Low | Off (not in the Xbox 360 version) |
 | [Shadow Softness](#shadow-softness-graphics-shadow_softness) | `graphics.shadow_softness` | Low | The game's filter |
+| [Shadow Spread](#shadow-spread-graphics-shadow_spread) | `graphics.shadow_spread` | Medium | Off (not in the Xbox 360 version) |
 | [Shadow Distance](#shadow-distance-graphics-shadow_distance) | `graphics.shadow_distance` | Low | 100% |
 | [Fog Distance](#fog-distance-graphics-fog_distance) | `graphics.fog_distance` | Low | 100% |
+| [Light Beams](#light-beams-graphics-light_beams) | `graphics.light_beams` | Low | Off (not in the Xbox 360 version) |
+| [Light Beam Strength](#light-beam-strength-graphics-light_beam_strength) | `graphics.light_beam_strength` | None | None (not in the Xbox 360 version) |
+| [Low Mist](#low-mist-graphics-low_mist) | `graphics.low_mist` | Low | Off (not in the Xbox 360 version) |
+| [Simulated Fire](#simulated-fire-graphics-simulated_fire) | `graphics.simulated_fire` | Medium | Off (not in the Xbox 360 version) |
 | [Ray-Traced Shadows](#ray-traced-shadows-graphics-ray_traced_shadows) | `graphics.ray_traced_shadows` | High | Off (not in the Xbox 360 version) |
 | [Ray-Traced Occlusion](#ray-traced-occlusion-graphics-ray_traced_occlusion) | `graphics.ray_traced_occlusion` | Medium | Off (not in the Xbox 360 version) |
 | [Ray-Traced Light](#ray-traced-light-graphics-ray_traced_light) | `graphics.ray_traced_light` | Medium | Off (not in the Xbox 360 version) |
@@ -45,12 +50,18 @@ mission's rooftop fight unless the note says otherwise; on other graphics cards 
 | [Path Tracing](#path-tracing-graphics-path_tracing) | `graphics.path_tracing` | Medium | Off (not in the Xbox 360 version) |
 | [Path-Traced Bounce](#path-traced-bounce-graphics-path_traced_bounce) | `graphics.path_traced_bounce` | None | Not applicable |
 | [Path-Traced Corners](#path-traced-corners-graphics-path_traced_corners) | `graphics.path_traced_corners` | None | Not applicable |
+| [Full Path Tracing](#full-path-tracing-graphics-full_path_tracing) | `graphics.full_path_tracing` | High | Off (not in the Xbox 360 version) |
+| [Full Path Tracing Strength](#full-path-tracing-strength-graphics-full_path_strength) | `graphics.full_path_strength` | None | Not applicable |
 | [Sharpening](#sharpening-graphics-sharpening) | `graphics.sharpening` | None | Off |
 | [Console Gamma](#console-gamma-graphics-console_gamma_ramp) | `graphics.console_gamma_ramp` | None | On |
 | [Highlights](#highlights-graphics-tonemapping) | `graphics.tonemapping` | Low | Clipped |
 | [Movies](#movies-graphics-movies) | `graphics.movies` | None | Bilinear |
 | [Menus and Text](#menus-and-text-graphics-menus) | `graphics.menus` | Low | 1280x720 |
 | [Text Outline](#text-outline-graphics-text_outline) | `graphics.text_outline` | Low | Off |
+| [Dark Areas](#dark-areas-graphics-dark_areas) | `graphics.dark_areas` | Low | Off |
+| [Exposure](#exposure-graphics-exposure) | `graphics.exposure` | Low | 0.00 |
+| [Saturation](#saturation-graphics-saturation) | `graphics.saturation` | Low | 100% |
+| [Colour Temperature](#colour-temperature-graphics-temperature) | `graphics.temperature` | Low | 0 |
 | [Gamma](#gamma-graphics-gamma) | `graphics.gamma` | None | 1.00 |
 | [Brightness](#brightness-graphics-brightness) | `graphics.brightness` | None | 0.00 |
 | [Contrast](#contrast-graphics-contrast) | `graphics.contrast` | None | 1.00 |
@@ -221,6 +232,17 @@ How wide the soft edge of the shadows is. The game's own filter blurs the edge o
 * **Cost:** Low. 0.02 ms at 100% (2560x1440); more the softer and the higher the resolution.
 * **Restart:** No
 
+#### Shadow Spread <a id="shadow-spread-graphics-shadow_spread"></a>
+
+A new look: as in real light, shadows stay sharp where things touch the ground and get softer the further they fall from what casts them: a giant's fist leaves a crisp shadow where it rests and a soft one where his arm is high. Off keeps the game's look, the same soft edge everywhere. 100% is a natural light; 200% a broader, softer one. It starts from the edge Shadow Softness sets. It needs no ray tracing, and ray-traced shadows already do this.
+
+* **settings.ini:** `[graphics]` `shadow_spread`
+* **Values:** `0`: Off; or 0% to 200% (the menus step by 1)
+* **Default:** `0`
+* **Xbox 360:** Off (not in the Xbox 360 version)
+* **Cost:** Medium. At 4K on an RTX 4090: about 0.3 ms a frame in open places, up to about 2 ms where wide soft shadows cover the floor. Less at lower resolutions.
+* **Restart:** No
+
 #### Shadow Distance <a id="shadow-distance-graphics-shadow_distance"></a>
 
 How far away shadows are still drawn. Each place in the game sets its own distance (60 m in the rooftop fight, 150 m in the first cutscene, about 300 m in other places); 200% reaches twice as far. The farthest shadows share the same part of the shadow map, so they get coarser and can shimmer as they reach further out.
@@ -241,6 +263,51 @@ How far you can see before the fog closes in. The game draws everything in view 
 * **Default:** `100`
 * **Xbox 360:** 100%
 * **Cost:** Low. Not measured. The game draws everything in view either way.
+* **Restart:** No
+
+#### Light Beams <a id="light-beams-graphics-light_beams"></a>
+
+A new look: the main light (the moon or the sun) shows in the air, in shafts where it falls through windows, broken walls and beams. It is strongest indoors and faint in the open, and where that light does not reach, as in closed tunnels, nothing changes. Higher settings are finer. It needs no ray tracing.
+
+* **settings.ini:** `[graphics]` `light_beams`
+* **Values:** `off`: Off; `low`: Low; `medium`: Medium; `high`: High
+* **Default:** `off`
+* **Xbox 360:** Off (not in the Xbox 360 version)
+* **Cost:** Low. On an RTX 4090, Low, Medium and High took 0.2, 0.25 and 0.35 ms a frame at 1440p, and 0.4, 0.55 and 0.7 ms at 4K.
+* **Restart:** No
+
+#### Light Beam Strength <a id="light-beam-strength-graphics-light_beam_strength"></a>
+
+How strong the light beams look. 100% is the usual look; lower is subtler, higher thicker. It does not change the speed.
+
+* **settings.ini:** `[graphics]` `light_beam_strength`
+* **Values:** 25% to 200% (the menus step by 5)
+* **Default:** `100`
+* **Xbox 360:** None (not in the Xbox 360 version)
+* **Cost:** None
+* **Needs:** Light Beams on
+* **Restart:** No
+
+#### Low Mist <a id="low-mist-graphics-low_mist"></a>
+
+A new look: a thin mist over the floor Ken stands on, lit by the main light. It follows him up stairs and slopes, and fades out and in again where he falls or climbs far.
+
+* **settings.ini:** `[graphics]` `low_mist`
+* **Values:** `0`: Off; or 0% to 100% (the menus step by 1)
+* **Default:** `0`
+* **Xbox 360:** Off (not in the Xbox 360 version)
+* **Cost:** Low. On an RTX 4090 about 0.4 ms a frame at 4K on its own; with Light Beams on, next to nothing more.
+* **Restart:** No
+
+#### Simulated Fire <a id="simulated-fire-graphics-simulated_fire"></a>
+
+A new look: the game's flames become real, moving fire. It rises and curls, wraps around what is in it, bends and tears when a sword or a body sweeps through, and lights what is near, smoke too. Off shows the game's own flat flame pictures. Higher settings are finer. Explosions keep the game's look. It needs no ray tracing.
+
+* **settings.ini:** `[graphics]` `simulated_fire`
+* **Values:** `off`: Off; `low`: Low; `medium`: Medium; `high`: High
+* **Default:** `off`
+* **Xbox 360:** Off (not in the Xbox 360 version)
+* **Cost:** Medium. Only while something burns. On an RTX 4090 about 0.3 ms a frame at Low, about 1 ms at Medium and 1.5 to 3 ms at High, much the same from 1080p to 4K.
 * **Restart:** No
 
 ### Ray tracing
@@ -343,6 +410,30 @@ Deepens the shade where the world is shut in: in corners, under overhangs and ag
 * **Needs:** Path Tracing on
 * **Restart:** No
 
+#### Full Path Tracing <a id="full-path-tracing-graphics-full_path_tracing"></a>
+
+A new look: all the light in the 3D picture is worked out anew by following rays from every pixel. Every lamp, lantern, window, explosion and the moon light the place and throw real shadows, and the light bounces on in the colours of what it meets. NVIDIA's DLSS Ray Reconstruction cleans the picture. It takes the place of the other ray-traced effects, Path Tracing, Ambient Occlusion, Contact Shadows, Indirect Light, Shadow Softness, Shadow Spread and Dynamic Resolution; they come back when it is off. Higher settings follow more rays. If it runs slowly, set DLSS to Quality or Performance. Ninja Vision keeps the game's own light. Presets leave it as it is; while it is on, it runs whenever DLSS is the anti-aliasing.
+
+* **settings.ini:** `[graphics]` `full_path_tracing`
+* **Values:** `off`: Off; `low`: Low; `medium`: Medium; `high`: High
+* **Default:** `off`
+* **Xbox 360:** Off (not in the Xbox 360 version)
+* **Cost:** High. The most demanding setting. On an RTX 4090 at 1440p, Medium took the whole frame from about 2.7 to 10 to 14 ms with DLSS at Native, and to about 6 ms at Performance.
+* **Needs:** NVIDIA DLSS as the anti-aliasing (a GeForce RTX graphics card)
+* **Restart:** No
+
+#### Full Path Tracing Strength <a id="full-path-tracing-strength-graphics-full_path_strength"></a>
+
+How much of the path-traced light there is, the rest the game's own. 100% is all of it; lower keeps the picture closer to the original.
+
+* **settings.ini:** `[graphics]` `full_path_strength`
+* **Values:** 10% to 100% (the menus step by 5)
+* **Default:** `100`
+* **Xbox 360:** Not applicable
+* **Cost:** None. It does not change the speed.
+* **Needs:** Full Path Tracing on
+* **Restart:** No
+
 ### Picture
 
 #### Sharpening <a id="sharpening-graphics-sharpening"></a>
@@ -410,6 +501,50 @@ A dark line around the light letters of the captions, subtitles, HUD and menus. 
 * **Default:** `true`
 * **Xbox 360:** Off
 * **Cost:** Low
+* **Restart:** No
+
+#### Dark Areas <a id="dark-areas-graphics-dark_areas"></a>
+
+Makes the dark parts of the 3D picture lighter, so you can see into them. Black stays black, colours keep their tint, and bright parts, the menus and the pre-rendered movies do not change. Medium is a good start; High shows the most but takes some of the mood from the night.
+
+* **settings.ini:** `[graphics]` `dark_areas`
+* **Values:** `off`: Off; `low`: Low; `medium`: Medium; `high`: High
+* **Default:** `off`
+* **Xbox 360:** Off
+* **Cost:** Low. About 0.1 ms a frame at 4K on an RTX 4090.
+* **Restart:** No
+
+#### Exposure <a id="exposure-graphics-exposure"></a>
+
+How much light the 3D picture gets, in stops as on a camera: 1 is twice the light, -1 half. White is not pushed past white. The menus and the HUD do not change. It works in Photo Mode too.
+
+* **settings.ini:** `[graphics]` `exposure`
+* **Values:** -2.0 to 2.0 (the menus step by 0.05)
+* **Default:** `0.00`
+* **Xbox 360:** 0.00
+* **Cost:** Low. Less than 0.2 ms a frame at 4K on an RTX 4090, however many of the picture controls are used.
+* **Restart:** No
+
+#### Saturation <a id="saturation-graphics-saturation"></a>
+
+How strong the colours of the 3D picture are: 0% is black and white, above 100% they are stronger than the game's. The menus and the HUD do not change.
+
+* **settings.ini:** `[graphics]` `saturation`
+* **Values:** 0% to 200% (the menus step by 1)
+* **Default:** `100`
+* **Xbox 360:** 100%
+* **Cost:** Low. Less than 0.2 ms a frame at 4K on an RTX 4090, however many of the picture controls are used.
+* **Restart:** No
+
+#### Colour Temperature <a id="colour-temperature-graphics-temperature"></a>
+
+The tint of the 3D picture: below 0 cooler and bluer, above 0 warmer and more orange. The menus and the HUD do not change.
+
+* **settings.ini:** `[graphics]` `temperature`
+* **Values:** -100 to 100 (the menus step by 1)
+* **Default:** `0`
+* **Xbox 360:** 0
+* **Cost:** Low. Less than 0.2 ms a frame at 4K on an RTX 4090, however many of the picture controls are used.
 * **Restart:** No
 
 #### Gamma <a id="gamma-graphics-gamma"></a>
@@ -570,6 +705,7 @@ The blue copies of Ken that his dash leaves behind. Original is the game's: six 
 | [Frame Rate](#frame-rate-display-frame_rate) | `display.frame_rate` | High | 30 |
 | [VSync](#vsync-display-vsync) | `display.vsync` | None | On |
 | [Low Latency](#low-latency-display-low_latency) | `display.low_latency` | Low | Off (not in the Xbox 360 version) |
+| [Prepare Shaders](#prepare-shaders-display-prepare_shaders) | `display.prepare_shaders` | Low | Off (not in the Xbox 360 version) |
 | [Frame Generation](#frame-generation-display-frame_generation) | `display.frame_generation` | Medium | Off (not in the Xbox 360 version) |
 | [Pictures per Frame](#pictures-per-frame-display-frame_generation_factor) | `display.frame_generation_factor` | Medium | Not applicable |
 | [Show Frame Rate](#show-frame-rate-display-show_fps) | `display.show_fps` | None | Off |
@@ -675,6 +811,17 @@ The game normally starts each frame, and reads the controller for it, earlier th
 * **Default:** `false`
 * **Xbox 360:** Off (not in the Xbox 360 version)
 * **Cost:** Low. The frame rate stayed the same at 30 and 60; one test at 120 ran 1.6% slower.
+* **Restart:** No
+
+#### Prepare Shaders <a id="prepare-shaders-display-prepare_shaders"></a>
+
+The first time the game draws something new, the graphics driver has to prepare a shader for it, and the game can stop for a moment: a stutter. On, PLAY first prepares the shaders the game uses (a bar shows how far it is; Skip starts the game at once), and the game notes any new ones it meets, so that they are ready the next time. This takes a while only the first time, and after a graphics driver update or a change of graphics settings; otherwise the game starts as quickly as before. Off: each shader is prepared the first time it is needed.
+
+* **settings.ini:** `[display]` `prepare_shaders`
+* **Values:** `false`: Off; `true`: On
+* **Default:** `true`
+* **Xbox 360:** Off (not in the Xbox 360 version)
+* **Cost:** Low. Only before the game starts: 2 s the first time on an RTX 4090, 14 s with all ray tracing on (longer on slower PCs and after a driver update); otherwise nothing.
 * **Restart:** No
 
 #### Frame Generation <a id="frame-generation-display-frame_generation"></a>
@@ -950,6 +1097,8 @@ The level of the centre channel, where the game puts its dialogue and some sound
 | [Invert Camera Up and Down](#invert-camera-up-and-down-controls-invert_camera_y) | `controls.invert_camera_y` | None | Off |
 | [Left Stick Deadzone](#left-stick-deadzone-controls-left_stick_deadzone) | `controls.left_stick_deadzone` | None | The game's own |
 | [Right Stick Deadzone](#right-stick-deadzone-controls-right_stick_deadzone) | `controls.right_stick_deadzone` | None | The game's own |
+| [Left Trigger Deadzone](#left-trigger-deadzone-controls-left_trigger_deadzone) | `controls.left_trigger_deadzone` | None | Off |
+| [Right Trigger Deadzone](#right-trigger-deadzone-controls-right_trigger_deadzone) | `controls.right_trigger_deadzone` | None | Off |
 | [Vibration](#vibration-controls-vibration) | `controls.vibration` | None | 100% |
 | [Swap the Sticks](#swap-the-sticks-controls-swap_sticks) | `controls.swap_sticks` | None | Off |
 | [Toggle LT (Block)](#toggle-lt-block-controls-toggle_lt) | `controls.toggle_lt` | None | Off |
@@ -957,6 +1106,7 @@ The level of the centre channel, where the game puts its dialogue and some sound
 | [Toggle LB (Ninja Vision)](#toggle-lb-ninja-vision-controls-toggle_lb) | `controls.toggle_lb` | None | Off |
 | [Toggle RB (Change Ninjutsu)](#toggle-rb-change-ninjutsu-controls-toggle_rb) | `controls.toggle_rb` | None | Off |
 | [Checkpoint Saves](#checkpoint-saves-controls-checkpoint_saves) | `controls.checkpoint_saves` | None | Off (not in the Xbox 360 version) |
+| [Boss Fights](#boss-fights-controls-boss_fights) | `controls.boss_fights` | None | Off (not in the Xbox 360 version) |
 | [Photo Mode](#photo-mode-controls-photo_mode) | `controls.photo_mode` | None | Off (not in the Xbox 360 version) |
 | [Button Prompts](#button-prompts-controls-button_icons) | `controls.button_icons` | None | Xbox |
 | [A (Jump)](#a-jump-controls-button_a) | `controls.button_a` | None | A |
@@ -1052,6 +1202,28 @@ How far the right stick moves before the game notices, on top of the game's own 
 * **Cost:** None
 * **Restart:** No
 
+#### Left Trigger Deadzone <a id="left-trigger-deadzone-controls-left_trigger_deadzone"></a>
+
+How far the left trigger (LT) is pulled before the game notices. Raise it if Ken blocks by himself with the trigger let go, as with a worn controller.
+
+* **settings.ini:** `[controls]` `left_trigger_deadzone`
+* **Values:** `0`: Off; or 0% to 50% (the menus step by 1)
+* **Default:** `0`
+* **Xbox 360:** Off
+* **Cost:** None
+* **Restart:** No
+
+#### Right Trigger Deadzone <a id="right-trigger-deadzone-controls-right_trigger_deadzone"></a>
+
+How far the right trigger (RT) is pulled before the game notices. Raise it if Ken dashes by himself with the trigger let go, as with a worn controller.
+
+* **settings.ini:** `[controls]` `right_trigger_deadzone`
+* **Values:** `0`: Off; or 0% to 50% (the menus step by 1)
+* **Default:** `0`
+* **Xbox 360:** Off
+* **Cost:** None
+* **Restart:** No
+
 #### Vibration <a id="vibration-controls-vibration"></a>
 
 How strongly the controller rumbles, as a share of the game's own rumble. 0 turns it off.
@@ -1133,11 +1305,24 @@ Keeps every checkpoint you reach. If you stop in the middle of a mission, the ga
 * **Cost:** None
 * **Restart:** No
 
+### Boss fights
+
+#### Boss Fights <a id="boss-fights-controls-boss_fights"></a>
+
+When you start a mission you have finished, the game asks whether you want to play it or fight one of its bosses again. You fight with your own weapons and upgrades, and your best time for each boss is kept. Nothing in the fight changes your save, your ranks or your achievements.
+
+* **settings.ini:** `[controls]` `boss_fights`
+* **Values:** `true`: On; `false`: Off
+* **Default:** `true`
+* **Xbox 360:** Off (not in the Xbox 360 version)
+* **Cost:** None
+* **Restart:** No
+
 ### Photo mode
 
 #### Photo Mode <a id="photo-mode-controls-photo_mode"></a>
 
-F3, or both sticks clicked together, holds the game still in play or in a cutscene, hides the HUD and lets you fly the camera around and take screenshots. Press it again to go on. Off frees both for other uses.
+F3, or both sticks clicked together, holds the game still in play or in a cutscene, hides the HUD and lets you fly the camera around, blur the background, hide characters, add a filter and take screenshots. Press it again to go on. Off frees both for other uses.
 
 * **settings.ini:** `[controls]` `photo_mode`
 * **Values:** `true`: On; `false`: Off
@@ -1693,8 +1878,16 @@ Up to two keys or mouse buttons that push the right stick right. None by default
 | [Combo and Finishing Blows](#combo-and-finishing-blows-hud-combo) | `hud.combo` | None | Shown |
 | [Messages and Item Log](#messages-and-item-log-hud-messages) | `hud.messages` | None | Shown |
 | [Key Guide and Tutorials](#key-guide-and-tutorials-hud-key_guide) | `hud.key_guide` | None | Shown |
+| [Subtitle Size](#subtitle-size-hud-subtitle_size) | `hud.subtitle_size` | None | 100% |
+| [Subtitle Colour](#subtitle-colour-hud-subtitle_colour) | `hud.subtitle_colour` | None | Cream |
+| [Dark Box Behind Subtitles](#dark-box-behind-subtitles-hud-subtitle_box) | `hud.subtitle_box` | None | Off |
 | [QTE Time](#qte-time-controls-qte_time) | `controls.qte_time` | None | Original |
 | [Hold Instead of Mashing](#hold-instead-of-mashing-controls-mashing_aid) | `controls.mashing_aid` | None | Off (not in the Xbox 360 version) |
+| [Damage Taken](#damage-taken-modifiers-damage_taken) | `modifiers.damage_taken` | None | Original |
+| [Enemy Health](#enemy-health-modifiers-enemy_health) | `modifiers.enemy_health` | None | Original |
+| [Chakra](#chakra-modifiers-endless_chakra) | `modifiers.endless_chakra` | None | Original |
+| [Healing](#healing-modifiers-healing) | `modifiers.healing` | None | Original |
+| [Enemy Drops](#enemy-drops-modifiers-enemy_drops) | `modifiers.enemy_drops` | None | Original |
 | [Cut Content](#cut-content-cut_content-enabled) | `cut_content.enabled` | None | Not applicable |
 | [Language](#language-game-language) | `game.language` | None | The console's language |
 
@@ -1737,7 +1930,7 @@ How hard the camera shakes when big blows land, the ground is struck or somethin
 
 #### HUD Opacity <a id="hud-opacity-hud-opacity"></a>
 
-How see-through the gauges, counters, weapons, messages and key guide are; at 0 they are hidden. The button prompts, the subtitles, the objective, the boss gauges and the markers over enemies always stay as the game shows them.
+How see-through the gauges, counters, weapons, messages and key guide are; at 0 they are hidden. It does not change the button prompts, the subtitles, the objective, the boss gauges or the markers over enemies.
 
 * **settings.ini:** `[hud]` `opacity`
 * **Values:** 0% to 100% (the menus step by 1)
@@ -1846,6 +2039,41 @@ The button hints at the bottom of the screen and the tutorials' text. Once you k
 * **Cost:** None
 * **Restart:** No
 
+### Subtitles
+
+#### Subtitle Size <a id="subtitle-size-hud-subtitle_size"></a>
+
+The size of the subtitles. They grow from the bottom of the picture up, and a line too long for the screen goes on to the next.
+
+* **settings.ini:** `[hud]` `subtitle_size`
+* **Values:** 100% to 150% (the menus step by 5)
+* **Default:** `100`
+* **Xbox 360:** 100%
+* **Cost:** None
+* **Restart:** No
+
+#### Subtitle Colour <a id="subtitle-colour-hud-subtitle_colour"></a>
+
+The colour of the subtitles' letters. Yellow and Jade stand out most over a bright picture.
+
+* **settings.ini:** `[hud]` `subtitle_colour`
+* **Values:** `cream`: Cream; `white`: White; `jade`: Jade; `yellow`: Yellow
+* **Default:** `cream`
+* **Xbox 360:** Cream
+* **Cost:** None
+* **Restart:** No
+
+#### Dark Box Behind Subtitles <a id="dark-box-behind-subtitles-hud-subtitle_box"></a>
+
+A see-through dark box behind the subtitles, the easiest to read over a bright picture.
+
+* **settings.ini:** `[hud]` `subtitle_box`
+* **Values:** `true`: On; `false`: Off
+* **Default:** `false`
+* **Xbox 360:** Off
+* **Cost:** None
+* **Restart:** No
+
 ### Assistance
 
 #### QTE Time <a id="qte-time-controls-qte_time"></a>
@@ -1870,6 +2098,63 @@ Holding A, B, X or Y for a quarter of a second repeats it 15 times a second, for
 * **Cost:** None
 * **Restart:** No
 
+### Modifiers
+
+#### Damage Taken <a id="damage-taken-modifiers-damage_taken"></a>
+
+What each hit takes from Ken. One hit: any of them is the end. Falls, missed button prompts and the vehicles he rides are as always. While any modifier is on, achievements, boss times and mission results do not count.
+
+* **settings.ini:** `[modifiers]` `damage_taken`
+* **Values:** `0`: None; `50`: Half; `100`: Original; `200`: Double; `300`: Triple; `one_hit`: One hit
+* **Default:** `100`
+* **Xbox 360:** Original
+* **Cost:** None
+* **Restart:** No
+
+#### Enemy Health <a id="enemy-health-modifiers-enemy_health"></a>
+
+The health of every enemy, bosses too, on top of the difficulty you chose. A change counts from the next mission you start. While any modifier is on, achievements, boss times and mission results do not count.
+
+* **settings.ini:** `[modifiers]` `enemy_health`
+* **Values:** `50`: 50%; `75`: 75%; `100`: Original; `150`: 150%; `200`: 200%; `300`: 300%
+* **Default:** `100`
+* **Xbox 360:** Original
+* **Cost:** None
+* **Restart:** No
+
+#### Chakra <a id="chakra-modifiers-endless_chakra"></a>
+
+Never runs out: Ninpo and Ninja Vision take no Chakra. While any modifier is on, achievements, boss times and mission results do not count.
+
+* **settings.ini:** `[modifiers]` `endless_chakra`
+* **Values:** `false`: Original; `true`: Never runs out
+* **Default:** `false`
+* **Xbox 360:** Original
+* **Cost:** None
+* **Restart:** No
+
+#### Healing <a id="healing-modifiers-healing"></a>
+
+How much of his health Ken gets back in a fight. He still starts again with all of it after a Game Over. While any modifier is on, achievements, boss times and mission results do not count.
+
+* **settings.ini:** `[modifiers]` `healing`
+* **Values:** `0`: None; `50`: Half; `100`: Original
+* **Default:** `100`
+* **Xbox 360:** Original
+* **Cost:** None
+* **Restart:** No
+
+#### Enemy Drops <a id="enemy-drops-modifiers-enemy_drops"></a>
+
+How much enemies leave behind. While any modifier is on, achievements, boss times and mission results do not count.
+
+* **settings.ini:** `[modifiers]` `enemy_drops`
+* **Values:** `100`: Original; `200`: Double; `300`: Triple
+* **Default:** `100`
+* **Xbox 360:** Original
+* **Cost:** None
+* **Restart:** No
+
 ### Extras
 
 #### Cut Content <a id="cut-content-cut_content-enabled"></a>
@@ -1887,10 +2172,10 @@ A button in the F1 menu, on the title screen, that opens pictures and textures w
 
 #### Language <a id="language-game-language"></a>
 
-The console's language setting, as the Xbox 360 would give it to the game: the game's text until a save is loaded, and the language a new save starts with. Automatic uses Windows' display language when the game has it (English, Japanese, German, French, Spanish, Italian, Korean, Traditional Chinese, Polish or Russian), else English. A save keeps its own, set in the game's Options (Text Language, Voice Language, Subtitles). The game reads it as it starts, so restart the game to switch.
+The console's language setting, as the Xbox 360 would give it to the game: the game's text until a save is loaded, and the language a new save starts with. Automatic uses Windows' display language when the game has it (English, Japanese, German, French, Spanish, Italian, Korean, Traditional Chinese, Polish, Russian or Brazilian Portuguese), else English. A save keeps its own, set in the game's Options (Text Language, Voice Language, Subtitles). Portuguese (Brazil), translated by Lucaz "BIG BOSS" Andrade, takes the place of English: a save set to another language needs English as its Text Language. The voices, the ending song and this version's own settings stay as they are. The game reads it as it starts, so restart the game to switch.
 
 * **settings.ini:** `[game]` `language`
-* **Values:** `auto`: Automatic; `english`: English; `japanese`: Japanese; `german`: German; `french`: French; `spanish`: Spanish; `italian`: Italian; `korean`: Korean; `chinese`: Chinese (Traditional); `polish`: Polish; `russian`: Russian
+* **Values:** `auto`: Automatic; `english`: English; `japanese`: Japanese; `german`: German; `french`: French; `spanish`: Spanish; `italian`: Italian; `korean`: Korean; `chinese`: Chinese (Traditional); `polish`: Polish; `russian`: Russian; `portuguese`: Portuguese (Brazil)
 * **Default:** `auto`
 * **Xbox 360:** The console's language
 * **Cost:** None

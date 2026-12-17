@@ -4,6 +4,24 @@
 
 <p align="center"><b><a href="../../releases/latest">⬇ Download the latest release</a></b> &nbsp;·&nbsp; 🚧 Work in progress, <a href="#what-needs-testing">testers welcome</a> &nbsp;·&nbsp; <a href="../../issues">Give feedback</a></p>
 
+## Full path tracing
+
+New in 2.0: all the light in the 3D picture worked out anew by following rays, cleaned by NVIDIA DLSS Ray Reconstruction. Every lamp, lantern, lit window, explosion and the moon lights the place and throws real shadows, and the light bounces on in the colours of what it meets. The game's own light is on the left, full path tracing (High) on the right, at 4K: click a picture for the full size.
+
+[![Blast Mite: the game's light and full path tracing](pictures/path-tracing/blast-mite-compare_small.webp)](pictures/path-tracing/blast-mite-compare.png)
+
+[![Mutant Andy: the game's light and full path tracing](pictures/path-tracing/mutant-andy-compare_small.webp)](pictures/path-tracing/mutant-andy-compare.png)
+
+[![Impaler Leech: the game's light and full path tracing](pictures/path-tracing/impaler-leech-compare_small.webp)](pictures/path-tracing/impaler-leech-compare.png)
+
+[![Pox Giant: the game's light and full path tracing](pictures/path-tracing/pox-giant-compare_small.webp)](pictures/path-tracing/pox-giant-compare.png)
+
+<p align="center"><sub>Each one alone in 4K: Blast Mite <a href="pictures/path-tracing/blast-mite-original.jpg">original</a> · <a href="pictures/path-tracing/blast-mite-path-traced.jpg">path traced</a> &nbsp;|&nbsp; Mutant Andy <a href="pictures/path-tracing/mutant-andy-original.jpg">original</a> · <a href="pictures/path-tracing/mutant-andy-path-traced.jpg">path traced</a> &nbsp;|&nbsp; Impaler Leech <a href="pictures/path-tracing/impaler-leech-original.jpg">original</a> · <a href="pictures/path-tracing/impaler-leech-path-traced.jpg">path traced</a> &nbsp;|&nbsp; Pox Giant <a href="pictures/path-tracing/pox-giant-original.jpg">original</a> · <a href="pictures/path-tracing/pox-giant-path-traced.jpg">path traced</a></sub></p>
+
+It is off by default and needs a GeForce RTX card with NVIDIA DLSS as the anti-aliasing (Graphics page, Full Path Tracing: Low, Medium or High). It is the most demanding setting: on an RTX 4090 at 1440p, Medium takes a frame from about 2.7 ms to 10 to 14 ms at DLSS Native and about 6 ms at DLSS Performance.
+
+## The launcher and the F1 menu
+
 [![The F1 menu, over the game](pictures/f1-menu_small.webp)](pictures/f1-menu.png)
 
 <p align="center"><sub><b>The F1 menu</b>: every setting while you play, with mouse, keyboard or controller.</sub></p>
@@ -14,7 +32,7 @@
     <td width="50%"><a href="pictures/ray-tracing.png"><img src="pictures/ray-tracing_small.webp" alt="The launcher: Ray tracing"></a><br><b>Ray tracing</b>: shadows, occlusion, light, reflections</td>
   </tr>
   <tr>
-    <td width="50%"><a href="pictures/path-tracing.png"><img src="pictures/path-tracing_small.webp" alt="The launcher: Path tracing"></a><br><b>Path tracing</b>: and the picture: sharpening, gamma, menus</td>
+    <td width="50%"><a href="pictures/path-tracing.png"><img src="pictures/path-tracing_small.webp" alt="The launcher: Path tracing"></a><br><b>Path tracing</b>: full path tracing with DLSS Ray Reconstruction, and the picture</td>
     <td width="50%"><a href="pictures/effects.png"><img src="pictures/effects_small.webp" alt="The launcher: The game's own effects"></a><br><b>The game's own effects</b>: each from off to its original strength</td>
   </tr>
   <tr>
@@ -32,6 +50,7 @@
   <tr>
     <td width="50%"><a href="pictures/install.png"><img src="pictures/install_small.webp" alt="The launcher: Install"></a><br><b>Install</b>: or play straight from your disc image</td>
     <td width="50%"><a href="pictures/credits.png"><img src="pictures/credits_small.webp" alt="The launcher: Credits"></a><br><b>Credits</b>: a thank-you to everyone who reports and tests</td>
+    <td width="50%"><a href="pictures/mods.png"><img src="pictures/mods_small.webp" alt="The launcher: Mods"></a><br><b>Mods</b>: add, switch and order mods; the game's own files are never changed</td>
   </tr>
 </table>
 
@@ -76,13 +95,16 @@ Every change to the picture can be turned off, and **F2** switches to the Xbox 3
 - **Graphics presets** from Low to Ultra, with one suggested for your PC, and Original (Xbox 360)
 
 ### Lighting
-- **Path tracing:** a new look for the whole game, with light shaped by how open each place is and colour bounced from the surfaces around
+- **Full path tracing:** all the light worked out anew with rays and cleaned by NVIDIA DLSS Ray Reconstruction: every lamp, lantern, window, explosion and the moon lights the place and throws real shadows ([pictures](#full-path-tracing); a GeForce RTX card)
+- **Path tracing:** a lighter new look, with light shaped by how open each place is and colour bounced from the surfaces around
 - **Ray tracing:** shadows, ambient occlusion, indirect light and reflections, each with its own quality, plus optional shiny floors
-- **Without ray tracing:** ambient occlusion, contact shadows, indirect light, softer shadows, and a longer shadow and fog distance
+- **Without ray tracing:** light beams and a low mist, shadows that soften the further they fall (Shadow Spread), ambient occlusion, contact shadows, indirect light, softer shadows, and a longer shadow and fog distance
+- **Dark Areas, exposure, saturation and colour temperature** for the 3D picture
 
 ### Textures and effects
+- **Simulated fire:** the game's flames as moving 3D fire that tears when a sword sweeps through and lights the smoke around it
 - **Texture packs:** replacement textures from the `mods\textures` folder (none is included)
-- **Mods folder:** files in `mods\` replace the disc's
+- **Mods:** add, switch and order mods on the launcher's Mods page; the disc's files are never changed
 - **The game's own effects, your way:** depth of field, motion blur, bloom, film grain, vignette, zoom blur, lens distortion, colour grading and Ken's afterimage, from off to their original strength
 - **Sharp menus and movies:** sharp menus and text at any resolution, and a sharper filter for the movies
 - **Distant detail** and up to 16x texture filtering
@@ -98,6 +120,9 @@ Every change to the picture can be turned off, and **F2** switches to the Xbox 3
 - **Field of view, camera distance and camera shake**
 - **HUD:** size, opacity, placement, and six groups you can hide
 - **Redrawn icons:** every weapon, spray, bullet, element, number and button prompt on the HUD, sharp at 4K. One switch brings the originals back
+- **Subtitles:** long lines wrap, with a size, a colour and a dark box behind them
+- **Gameplay modifiers:** damage taken, enemy health, endless Chakra, healing and drops
+- **Trigger deadzones** for worn controllers
 - **Colour filters** for protanopia, deuteranopia and tritanopia
 
 ### Sound
@@ -107,17 +132,19 @@ Every change to the picture can be turned off, and **F2** switches to the Xbox 3
 ### Extras
 - **Checkpoint saves:** stop in the middle of a mission and go on from your last checkpoint next time. F5 keeps a checkpoint as a place of your own
 - **Play from Steam:** take the place of your Ninja Blade on Steam, or be added as a non-Steam game, with its own library pictures
-- **Photo mode** (F3): hold the game still, hide the HUD and fly the camera. F12 saves a screenshot
+- **Boss fights:** fight a finished mission's bosses again, one at a time, for a best time
+- **Photo mode** (F3): hold the game still, hide the HUD and fly the camera, with six filters, a background blur with focus, and a choice of who is shown. F12 saves a screenshot
 - **Cut Content gallery:** unused artwork and textures, read from your own disc
 - **All 50 achievements,** kept with your saves
 - **Seven menu styles** and faster menus
 - **Nine text fonts** for menus, captions and subtitles, with a preview, and an outline that keeps captions readable over bright floors
 - **Settings inside the game:** F1, or a PC Settings page in the game's own Options
-- **All ten languages** on the disc
+- **All ten languages** on the disc, and **Brazilian Portuguese** (translated by Lucaz "BIG BOSS" Andrade)
 
 ### Launcher
 - Installs from your `.iso` and checks every file, or plays straight from the image
-- Every setting explained, with presets, profiles and recommended settings for your PC
+- Every setting explained, with presets, profiles you can share, and recommended settings for your PC
+- Prepares the game's shaders before it starts, so it stops less the first time
 - Automatic save backups, a benchmark, a screenshot gallery, achievements, and a bug and crash reporter
 
 ## What was changed and fixed along the way
@@ -142,6 +169,7 @@ Every change to the picture can be turned off, and **F2** switches to the Xbox 3
 | **7.1 sound and PlayStation controllers** | Little or no testing on the real thing |
 | **HDR** | Tested on one HDR monitor |
 | **Ray tracing and path tracing** | Tested on one NVIDIA RTX card, mostly in the first mission |
+| **What is new in 2.0** | Full path tracing, simulated fire, light beams, Shadow Spread, boss fights, modifiers and the Mods page were tested in a handful of fights each, not through whole missions |
 
 ## Known problems
 
@@ -173,6 +201,7 @@ Please say which **mission**, what you were **doing**, your **graphics card** an
 - **Androu1**: No sound on some PCs
 - **darkerraven**: The idea for checkpoint saves
 - **real-guilty**: Upgrades that did not speed up
+- **Lucaz "BIG BOSS" Andrade**: The Brazilian Portuguese translation
 
 ## Credits
 
