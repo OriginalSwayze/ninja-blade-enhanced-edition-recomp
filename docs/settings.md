@@ -17,11 +17,11 @@ scenes. The presets and the defaults are the balanced choices; go up from there 
 |---|---|
 | [Graphics](#graphics) | 53 |
 | [Display](#display) | 19 |
-| [Audio](#audio) | 11 |
+| [Audio](#audio) | 12 |
 | [Controls](#controls) | 60 |
 | [Gameplay](#gameplay) | 25 |
 | [Advanced](#advanced) | 13 |
-| All | 181 |
+| All | 182 |
 
 ## Graphics
 
@@ -963,6 +963,7 @@ The font of the game's menus, captions and subtitles. The box below shows how it
 | [Movies](#movies-audio-cinematics) | `audio.cinematics` | None | 100% |
 | [Button Prompts](#button-prompts-audio-prompts) | `audio.prompts` | None | 100% |
 | [Menus](#menus-audio-menus) | `audio.menus` | None | 100% |
+| [Achievements](#achievements-audio-achievements) | `audio.achievements` | None | The console's own sound |
 | [Speakers](#speakers-audio-speakers) | `audio.speakers` | None | 5.1, as the console mixes it |
 | [Dynamic Range](#dynamic-range-audio-dynamic_range) | `audio.dynamic_range` | None | Wide |
 | [Centre Channel](#centre-channel-audio-centre_level) | `audio.centre_level` | None | 0 dB |
@@ -1056,6 +1057,17 @@ The menus' sounds: moving, choosing, going back, the pause. They follow the game
 * **Values:** `0`: Off; or 0% to 100% (the menus step by 1)
 * **Default:** `100`
 * **Xbox 360:** 100%
+* **Cost:** None
+* **Restart:** No
+
+#### Achievements <a id="achievements-audio-achievements"></a>
+
+The chime when an achievement unlocks, at the Volume times this. Off for none; the achievement's card still shows at the top of the screen.
+
+* **settings.ini:** `[audio]` `achievements`
+* **Values:** `0`: Off; or 0% to 100% (the menus step by 1)
+* **Default:** `100`
+* **Xbox 360:** The console's own sound
 * **Cost:** None
 * **Restart:** No
 
