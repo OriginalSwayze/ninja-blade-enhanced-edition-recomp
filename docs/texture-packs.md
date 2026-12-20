@@ -5,6 +5,31 @@ changed. Each file is named after the texture it replaces, by what that texture 
 same image is replaced wherever and whenever the game loads it, in any map or archive. Nothing on
 the disc is changed, and with no pack nothing in the game changes.
 
+## Make one in the launcher
+
+If you only want sharper textures and not to edit them yourself, the launcher can make a pack from
+your own game files: **Advanced** page, **Make an upscaled texture pack**. An AI model on your
+graphics card redraws each texture at four times its size (or twice, with **Size 2x**), keeping
+the original colours, and checks every result against the original.
+
+- **It downloads the model first.** The models are not part of the game's download: the first time
+  you press **START** with a quality, the launcher fetches that model from this game's release
+  page on GitHub (Best 147 MB, Balanced 86 MB, Fast 5 MB) and checks each file before keeping it.
+  Nothing about you or your PC is sent. Without an internet connection it says so and nothing
+  else happens.
+- **Quality**: **Best** (the default) gives the most new detail and takes about 3 hours on a
+  GeForce RTX 4090, overnight or longer on mid-range cards. **Balanced** and **Fast** take about
+  20 minutes on a fast PC.
+- **Space**: about 30 GB when done (about 8 GB at 2x).
+- **In the background**: it goes on with the launcher closed, waits while the game runs, and
+  **STOP** / **GO ON** carry on where it left off.
+- **It replaces the game's own textures**: the pack goes in `mods\textures\Upscaled` and is used
+  like any other pack. Turn **Texture packs** off (or press **F2**) to see the originals again.
+  Where another pack has the same texture, the made one is usually used; delete or move the `Upscaled`
+  folder to give another pack the say.
+
+You can still make or download a pack of your own instead and put it in `mods\textures\`, as below.
+
 ## In short
 
 1. **Dump** the textures: type `textures dump on` in the developer console (`` ` ``), or, from a

@@ -8,6 +8,11 @@ Restart line says otherwise.
 Costs are the graphics card's time for a frame, measured on an NVIDIA GeForce RTX 4090 in the first
 mission's rooftop fight unless the note says otherwise; on other graphics cards they differ, but they show what is light and what is heavy.
 
+Higher is not always better. Many graphics settings go well past the original look at their top
+values: shadows darker and wider, effects stronger, reflections shinier. That is on purpose, so you
+can choose how strong each effect is, but the top is not the intended look and can look wrong in some
+scenes. The presets and the defaults are the balanced choices; go up from there only as far as you like it.
+
 | Page | Settings |
 |---|---|
 | [Graphics](#graphics) | 53 |
@@ -2089,7 +2094,7 @@ How long a button prompt waits for its press. The scene slows down with it while
 
 #### Hold Instead of Mashing <a id="hold-instead-of-mashing-controls-mashing_aid"></a>
 
-Holding A, B, X or Y for a quarter of a second repeats it 15 times a second, for the prompts that ask you to tap a button fast. While this is on, anything you hold repeats, in menus too.
+Holding A, B, X or Y for a quarter of a second repeats it 15 times a second, while a prompt asks you to tap a button fast. Everywhere else a held button stays held, so charged moves such as the Cyclone Shuriken still work.
 
 * **settings.ini:** `[controls]` `mashing_aid`
 * **Values:** `false`: Off; `true`: On

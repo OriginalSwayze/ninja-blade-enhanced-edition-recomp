@@ -104,6 +104,7 @@ Every change to the picture can be turned off, and **F2** switches to the Xbox 3
 ### Textures and effects
 - **Simulated fire:** the game's flames as moving 3D fire that tears when a sword sweeps through and lights the smoke around it
 - **Texture packs:** replacement textures from the `mods\textures` folder (none is included)
+- **Make your own upscaled texture pack:** the launcher's Advanced page redraws every texture at four times its size with an AI model on your graphics card, from your own game files (the model is a one-time download from this page's releases)
 - **Mods:** add, switch and order mods on the launcher's Mods page; the disc's files are never changed
 - **The game's own effects, your way:** depth of field, motion blur, bloom, film grain, vignette, zoom blur, lens distortion, colour grading and Ken's afterimage, from off to their original strength
 - **Sharp menus and movies:** sharp menus and text at any resolution, and a sharper filter for the movies
@@ -169,6 +170,7 @@ Every change to the picture can be turned off, and **F2** switches to the Xbox 3
 | **7.1 sound and PlayStation controllers** | Little or no testing on the real thing |
 | **HDR** | Tested on one HDR monitor |
 | **Ray tracing and path tracing** | Tested on one NVIDIA RTX card, mostly in the first mission |
+| **The texture maker (2.1)** | Tested on one NVIDIA card only. It should work on any DirectX 12 card, AMD and Intel included: tell me if it does not start, or how long Best took on yours |
 | **What is new in 2.0** | Full path tracing, simulated fire, light beams, Shadow Spread, boss fights, modifiers and the Mods page were tested in a handful of fights each, not through whole missions |
 
 ## Known problems
@@ -192,7 +194,7 @@ Please say which **mission**, what you were **doing**, your **graphics card** an
 ## Good to know
 
 - Saves from an Xbox 360 or an emulator have not been tested with it.
-- The programs go online only to check for a new version here, and only if you press that button or turn on the automatic check.
+- The programs go online only to check for a new version here (only if you press that button or turn on the automatic check), and to download the texture maker's model from this page's releases the first time you make a pack. Nothing about you or your PC is sent.
 - Please don't ask for or share disc images or game files here.
 
 ## Thank you
@@ -202,6 +204,7 @@ Please say which **mission**, what you were **doing**, your **graphics card** an
 - **darkerraven**: The idea for checkpoint saves
 - **real-guilty**: Upgrades that did not speed up
 - **Lucaz "BIG BOSS" Andrade**: The Brazilian Portuguese translation
+- **Evlofenn**: Hold Instead of Mashing that held buttons everywhere
 
 ## Credits
 
