@@ -104,7 +104,7 @@ Every change to the picture can be turned off, and **F2** switches to the Xbox 3
 ### Textures and effects
 - **Simulated fire:** the game's flames as moving 3D fire that tears when a sword sweeps through and lights the smoke around it
 - **Texture packs:** replacement textures from the `mods\textures` folder (none is included)
-- **Make your own upscaled texture pack:** the launcher's Advanced page redraws every texture at four times its size with an AI model on your graphics card, from your own game files (the model is a one-time download from this page's releases)
+- **Make your own upscaled texture pack:** the launcher's Advanced page redraws every texture at four times its size with an AI model on your graphics card, from your own game files (the model is a one-time download from this page's releases). It is the easy way, not the fast one: Best takes hours, so if you know your way around upscaling tools, dumping the textures and upscaling them in a dedicated upscaler such as chaiNNer is often much quicker ([how](docs/texture-packs.md#make-one-in-the-launcher))
 - **Mods:** add, switch and order mods on the launcher's Mods page; the disc's files are never changed
 - **The game's own effects, your way:** depth of field, motion blur, bloom, film grain, vignette, zoom blur, lens distortion, colour grading and Ken's afterimage, from off to their original strength
 - **Sharp menus and movies:** sharp menus and text at any resolution, and a sharper filter for the movies

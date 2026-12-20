@@ -28,6 +28,16 @@ the original colours, and checks every result against the original.
   Where another pack has the same texture, the made one is usually used; delete or move the `Upscaled`
   folder to give another pack the say.
 
+**The launcher's way is the easy one, not the fast one.** It runs the model at full precision
+through DirectML so that it works on any DirectX 12 card, one texture after another, which is why
+Best takes hours. If you are at home with upscaling tools, it is often much quicker to dump the
+textures (below) and upscale them with a dedicated upscaler such as
+[chaiNNer](https://github.com/chaiNNer-org/chaiNNer), which can run the same models at half
+precision or with TensorRT, with the model and settings you like. Then keep the file names and
+put the results in `mods\textures\`. You then look after the details the launcher handles for you
+(normal maps, textures that tile, transparent edges, compression), and dumping only catches the
+textures you see while playing.
+
 You can still make or download a pack of your own instead and put it in `mods\textures\`, as below.
 
 ## In short
